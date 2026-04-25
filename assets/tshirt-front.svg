@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  kaiten-sushi · T-shirt front design
+  Print area: 1200 × 1600 (3:4) — fits A4 / 30×40cm chest print
+  Ink: black (#000) on transparent background. QR has its own white panel
+  so it remains scannable on any shirt color.
+
+  scan QR ↦ https://ta1m1kam.github.io/kaiten-sushi/
+-->
+<svg xmlns="http://www.w3.org/2000/svg"
+     viewBox="0 0 1200 1600"
+     width="1200" height="1600"
+     font-family="'Yu Mincho','YuMincho','Hiragino Mincho ProN','Noto Serif JP',serif">
+
+  <defs>
+    <style>
+      .ink   { fill: #0a0a0a; }
+      .dim   { fill: #4a4a4a; }
+      .mono  { font-family: 'JetBrains Mono','IBM Plex Mono','Cascadia Code',ui-monospace,monospace; }
+      .hair  { stroke: #0a0a0a; stroke-width: 1.2; fill: none; }
+      .hair2 { stroke: #0a0a0a; stroke-width: 0.8; fill: none; }
+    </style>
+  </defs>
+
+  <!-- top hair-line -->
+  <line class="hair2" x1="540" y1="120" x2="660" y2="120"/>
+
+  <!-- epigraph -->
+  <text class="ink" x="600" y="240" text-anchor="middle"
+        font-size="38" letter-spacing="0.04em">
+    ゆく河の流れは絶えずして、
+  </text>
+  <text class="ink" x="600" y="296" text-anchor="middle"
+        font-size="38" letter-spacing="0.04em">
+    しかももとの水にあらず。
+  </text>
+
+  <!-- attribution -->
+  <text class="dim mono" x="600" y="372" text-anchor="middle"
+        font-size="20" letter-spacing="0.32em">
+    — KAMO NO CHŌMEI
+  </text>
+
+  <!-- QR panel (white background ensures readability on any shirt color) -->
+  <g transform="translate(360 470)">
+    <rect x="-30" y="-30" width="540" height="540" fill="#ffffff"/>
+    <image href="qr.png" x="0" y="0" width="480" height="480"
+           image-rendering="pixelated" preserveAspectRatio="none"/>
+  </g>
+
+  <!-- url under QR -->
+  <text class="ink mono" x="600" y="1080" text-anchor="middle"
+        font-size="22" letter-spacing="0.18em">
+    ta1m1kam.github.io / kaiten-sushi
+  </text>
+
+  <!-- separator -->
+  <line class="hair2" x1="500" y1="1140" x2="700" y2="1140"/>
+
+  <!-- main monogram -->
+  <text class="ink" x="600" y="1280" text-anchor="middle"
+        font-size="120" font-weight="300" letter-spacing="0.32em">
+    回　転　寿　司
+  </text>
+
+  <!-- philosophical tagline -->
+  <text class="dim mono" x="600" y="1360" text-anchor="middle"
+        font-size="22" letter-spacing="0.42em" font-style="italic">
+    panta rhei
+  </text>
+
+  <!-- final hairline -->
+  <line class="hair2" x1="540" y1="1480" x2="660" y2="1480"/>
+
+</svg>
