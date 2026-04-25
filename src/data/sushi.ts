@@ -2,22 +2,28 @@ export type Sushi = {
   kanji: string;
   romaji: string;
   haiku: string;
-  art: string[]; // exactly 5 lines, fixed-width 9 cols incl. side padding
+  /** 5 lines × 11 cols. ASCII printable only (0x20-0x7E) so JetBrains Mono
+   *  fallback never escapes to a CJK font (which would render full-width). */
+  art: string[];
 };
 
-// Each piece is a 5-line ASCII glyph, width 9 columns.
-// Padded with leading/trailing space so they align when joined.
+// Three distinct shapes:
+//   NIGIRI  : oval dome with topping pattern
+//   GUNKAN  : rectangular tall body wrapped in seaweed
+//   MAKI    : top-down circular cross-section
+// Each piece is exactly 5 lines × 11 cols.
+
 export const SUSHI: Sushi[] = [
   {
     kanji: '鮪',
     romaji: 'maguro',
-    haiku: '深海の血の色。一瞬で握られ、一瞬で消ゆ。',
+    haiku: '深海の血の色 — 一瞬で握られ、一瞬で消ゆ。',
     art: [
-      '   ___   ',
-      '  /   \\  ',
-      ' |▓▓▓▓▓| ',
-      '  \\===/  ',
-      '   ‾‾‾   ',
+      '    ___    ',
+      '   /###\\   ',
+      '  (#####)  ',
+      '   \\===/   ',
+      "    `-'    ",
     ],
   },
   {
@@ -25,11 +31,11 @@ export const SUSHI: Sushi[] = [
     romaji: 'sake',
     haiku: '川を遡る記憶。脂は雪のごとく溶ける。',
     art: [
-      '   ___   ',
-      '  /   \\  ',
-      ' |▒▓▒▓▒| ',
-      '  \\===/  ',
-      '   ‾‾‾   ',
+      '    ___    ',
+      '   /~#~\\   ',
+      '  (#~#~#)  ',
+      '   \\===/   ',
+      "    `-'    ",
     ],
   },
   {
@@ -37,11 +43,11 @@ export const SUSHI: Sushi[] = [
     romaji: 'ebi',
     haiku: '甘さは沈黙、殻は記憶の名残。',
     art: [
-      '   ___   ',
-      '  /   \\  ',
-      ' |~∽~∽~| ',
-      '  \\===/  ',
-      '   ‾‾‾   ',
+      '    ___    ',
+      '   /~~~\\   ',
+      '  (~~~~~)  ',
+      '   \\===/   ',
+      "    `-'    ",
     ],
   },
   {
@@ -49,11 +55,11 @@ export const SUSHI: Sushi[] = [
     romaji: 'ika',
     haiku: '透き通る肉に、夜の海がうつる。',
     art: [
-      '   ___   ',
-      '  /   \\  ',
-      ' |     | ',
-      '  \\===/  ',
-      '   ‾‾‾   ',
+      '    ___    ',
+      '   /   \\   ',
+      '  (  .  )  ',
+      '   \\===/   ',
+      "    `-'    ",
     ],
   },
   {
@@ -61,11 +67,11 @@ export const SUSHI: Sushi[] = [
     romaji: 'tako',
     haiku: '吸盤の記録、噛みしめれば八方の旅。',
     art: [
-      '   ___   ',
-      '  /   \\  ',
-      ' |∗∗∗∗∗| ',
-      '  \\===/  ',
-      '   ‾‾‾   ',
+      '    ___    ',
+      '   /*o*\\   ',
+      '  (o*o*o)  ',
+      '   \\===/   ',
+      "    `-'    ",
     ],
   },
   {
@@ -73,11 +79,11 @@ export const SUSHI: Sushi[] = [
     romaji: 'tamago',
     haiku: '黄色の沈黙。火は静かに、甘さに変わる。',
     art: [
-      '   ___   ',
-      '  /   \\  ',
-      ' |═════| ',
-      '  \\---/  ',
-      '   ‾‾‾   ',
+      '   _____   ',
+      '  |#####|  ',
+      '  |#####|  ',
+      '  |--+--|  ',
+      "   `---'   ",
     ],
   },
   {
@@ -85,11 +91,11 @@ export const SUSHI: Sushi[] = [
     romaji: 'uni',
     haiku: 'うみの臓腑、舌のうえで星になる。',
     art: [
-      '  _____  ',
-      ' ‖░░░░░‖ ',
-      ' ‖∴∴∴∴∴‖ ',
-      ' ‖═════‖ ',
-      '  ‾‾‾‾‾  ',
+      '   _____   ',
+      '  |.....|  ',
+      '  |:::::|  ',
+      '  |#####|  ',
+      "   '''''   ",
     ],
   },
   {
@@ -97,11 +103,11 @@ export const SUSHI: Sushi[] = [
     romaji: 'iwashi',
     haiku: '群れの一尾、皿の上で個になる。',
     art: [
-      '   ___   ',
-      '  /   \\  ',
-      ' |░▓░▓░| ',
-      '  \\===/  ',
-      '   ‾‾‾   ',
+      '    ___    ',
+      '   /:#:\\   ',
+      '  (:#:#:)  ',
+      '   \\===/   ',
+      "    `-'    ",
     ],
   },
   {
@@ -109,11 +115,11 @@ export const SUSHI: Sushi[] = [
     romaji: 'ikura',
     haiku: 'ひとつぶに千の秋。噛めば塩の海。',
     art: [
-      '  _____  ',
-      ' ‖•••••‖ ',
-      ' ‖•••••‖ ',
-      ' ‖═════‖ ',
-      '  ‾‾‾‾‾  ',
+      '   _____   ',
+      '  |ooooo|  ',
+      '  |ooooo|  ',
+      '  |#####|  ',
+      "   '''''   ",
     ],
   },
   {
@@ -121,11 +127,12 @@ export const SUSHI: Sushi[] = [
     romaji: 'maki',
     haiku: '海苔は夜、米は月。咀嚼すれば一晩。',
     art: [
-      '   ___   ',
-      '  /◯◯◯\\  ',
-      ' |◯◯◯◯◯| ',
-      '  \\◯◯◯/  ',
-      '   ‾‾‾   ',
+      '    ___    ',
+      '   /ooo\\   ',
+      '  | ooo |  ',
+      '   \\ooo/   ',
+      "    `-'    ",
     ],
   },
 ];
+

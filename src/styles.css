@@ -87,13 +87,18 @@ a { color: inherit; text-underline-offset: 4px; }
 .belt-fade-r { right: 0; background: linear-gradient(to left,  var(--paper), transparent); }
 
 .belt-track {
-  font-family: "JetBrains Mono", "IBM Plex Mono", ui-monospace, monospace;
+  /* monospace-only chain — no CJK fallback so glyph widths stay 1ch */
+  font-family: "JetBrains Mono", "IBM Plex Mono", "Cascadia Code", "Menlo",
+               "Monaco", "Consolas", ui-monospace, monospace;
+  font-variant-east-asian: normal;
+  font-feature-settings: "liga" 0, "calt" 0;
   font-size: clamp(11px, 1.7vw, 14px);
   line-height: 1.15;
   white-space: pre;
   width: max-content;
   animation: drift-l 90s linear infinite;
   color: color-mix(in srgb, var(--ink) 88%, transparent);
+  tab-size: 1;
 }
 
 @media (prefers-reduced-motion: reduce) {
