@@ -1,0 +1,132 @@
+:root {
+  --paper: #0b0b0d;
+  --ink: #ededed;
+  --dim: #6a6a72;
+  --brass: #c9a96e;
+}
+
+* { box-sizing: border-box; }
+
+html, body, #root {
+  background: var(--paper);
+  color: var(--ink);
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+}
+
+body {
+  font-family: "JetBrains Mono", "IBM Plex Mono", "Cascadia Code", ui-monospace,
+               "Yu Mincho", "YuMincho", "Hiragino Mincho ProN", "Noto Serif JP", serif;
+  letter-spacing: 0.02em;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  font-feature-settings: "liga" 1, "calt" 1;
+}
+
+::selection {
+  background: var(--brass);
+  color: var(--paper);
+}
+
+a { color: inherit; text-underline-offset: 4px; }
+
+/* belt drift */
+@keyframes drift-l {
+  from { transform: translate3d(0, 0, 0); }
+  to   { transform: translate3d(-50%, 0, 0); }
+}
+
+@keyframes blink {
+  0%, 49%   { opacity: 1; }
+  50%, 100% { opacity: 0; }
+}
+
+@keyframes fade-in {
+  from { opacity: 0; transform: translateY(4px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.cursor::after {
+  content: '▎';
+  display: inline-block;
+  margin-left: 0.25em;
+  animation: blink 1.05s steps(2, end) infinite;
+}
+
+.belt {
+  position: relative;
+  padding: 1.25rem 0;
+  border-block: 1px solid color-mix(in srgb, var(--ink) 25%, transparent);
+  overflow: hidden;
+}
+
+.belt::before,
+.belt::after {
+  content: '';
+  position: absolute;
+  inset-inline: 0;
+  height: 1px;
+  background: color-mix(in srgb, var(--ink) 18%, transparent);
+}
+.belt::before { top: 6px; }
+.belt::after  { bottom: 6px; }
+
+.belt::after,
+.belt::before { pointer-events: none; }
+
+.belt-fade-l,
+.belt-fade-r {
+  position: absolute;
+  top: 0; bottom: 0;
+  width: clamp(48px, 12vw, 160px);
+  pointer-events: none;
+  z-index: 2;
+}
+.belt-fade-l { left: 0;  background: linear-gradient(to right, var(--paper), transparent); }
+.belt-fade-r { right: 0; background: linear-gradient(to left,  var(--paper), transparent); }
+
+.belt-track {
+  font-family: "JetBrains Mono", "IBM Plex Mono", ui-monospace, monospace;
+  font-size: clamp(11px, 1.7vw, 14px);
+  line-height: 1.15;
+  white-space: pre;
+  width: max-content;
+  animation: drift-l 90s linear infinite;
+  color: color-mix(in srgb, var(--ink) 88%, transparent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .belt-track { animation-duration: 600s; }
+  .cursor::after { animation: none; opacity: 0.6; }
+}
+
+.fade-in   { animation: fade-in 1.2s ease forwards; opacity: 0; }
+.delay-1   { animation-delay: 0.15s; }
+.delay-2   { animation-delay: 0.45s; }
+.delay-3   { animation-delay: 0.85s; }
+.delay-4   { animation-delay: 1.4s;  }
+
+.monogram {
+  font-family: "Yu Mincho", "YuMincho", "Hiragino Mincho ProN", "Noto Serif JP", serif;
+  font-weight: 300;
+  letter-spacing: 0.6em;
+  font-size: clamp(2.4rem, 9vw, 5.5rem);
+  line-height: 1;
+  padding-inline-start: 0.6em; /* compensate trailing letter-spacing */
+}
+
+.epigraph {
+  font-family: "Yu Mincho", "YuMincho", "Hiragino Mincho ProN", "Noto Serif JP", serif;
+  font-weight: 300;
+  font-size: clamp(0.95rem, 1.6vw, 1.05rem);
+  line-height: 2;
+}
+
+.haiku {
+  font-family: "Yu Mincho", "YuMincho", "Hiragino Mincho ProN", "Noto Serif JP", serif;
+  font-weight: 300;
+  font-size: clamp(0.95rem, 1.7vw, 1.1rem);
+  line-height: 2.1;
+  color: color-mix(in srgb, var(--ink) 80%, transparent);
+}
